@@ -16,8 +16,6 @@ class DiffDrive:
         self.pidDelay = pidDelay
 
     def driveInit(self):
-        self.motor1.step_sequence
-        self.motor2.step_sequence
         self.sequenceLength = len(self.motor1.step_sequence)
         if self.sequenceLength != len(self.motor2.step_sequence):
             raise ValueError("Motors have different step sequence lengths")
@@ -53,4 +51,4 @@ class DiffDrive:
         if self.pidOut > 0:
             self.motor2_accumulator -= self.pidOut
         else:
-            self.motor1_accumulator -= abs(self.pidOut)
+            self.motor1_accumulator -= abs(self.pidOut) # could also be written as self.motor1_accumulator += self.pidOut, but this is more readable
