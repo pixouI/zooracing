@@ -6,9 +6,6 @@ import time
 
 class StepperMotor:
     def __init__(self, pins, pwm_pct=0.30, frequency=18_000):
-        self.step_index = 0 # instantiate vars for move_stepper function
-        self.total_steps = 0
-
         self.pwm_pct = pwm_pct # assign parameters to object via .self
         self.pins = pins
         self.outputs = [] # Instantiate self.outputs (the list of output pins and their frequencies)
@@ -41,25 +38,7 @@ class StepperMotor:
     def stop(self): # Function to stop all outputs
         for pin in self.outputs:
             pin.duty_u16(0) # Set duty cycle of every pin to 0         
-
-    def move_stepper(self, steps, direction, delay = 0.001): # Pin to actually move motor using chosen mode
-        increment = 0 # var added to index and total steps to keep track of wheel's rotation
-        if direction == "forward": # positive if going forward, negative if going backward
-            increment = 1
-        elif direction == "backward":
-            increment = -1
-        else: 
-            raise ValueError("Invalid direction")
-
-        sequence_length = len(self.step_sequence) # save number of steps in sequence
-        self.step_index = 0
-        for i in range(steps): # For loop 
-            step = self.step_sequence[self.step_index] # get current step
-            self.step_index = (self.step_index + increment) % sequence_length # move to next position in sequence. modulo to keep track regardless of num of rotations
-            self.set_step(step)
-            self.total_steps += increment # update total steps
-            time.sleep(delay) # wait [delay] until next step
-
+            
     def set_step(self, step): # Function to set the step sequence directly
             for pin, duty in zip(self.outputs, step): # for every pin:
                 pin.duty_u16(duty) # apply pwm value to pin
