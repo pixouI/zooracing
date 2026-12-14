@@ -5,7 +5,9 @@ from machine import Pin, PWM
 import time
 
 class StepperMotor:
-    def __init__(self, pins, pwm_pct=0.30, frequency=18_000):
+    def __init__(self, pins, pwm_pct, frequency):
+        self.step_index = 0
+        self.total_steps = 0
         self.pwm_pct = pwm_pct # assign parameters to object via .self
         self.pins = pins
         self.outputs = [] # Instantiate self.outputs (the list of output pins and their frequencies)
@@ -38,7 +40,12 @@ class StepperMotor:
     def stop(self): # Function to stop all outputs
         for pin in self.outputs:
             pin.duty_u16(0) # Set duty cycle of every pin to 0         
-            
+
     def set_step(self, step): # Function to set the step sequence directly
             for pin, duty in zip(self.outputs, step): # for every pin:
                 pin.duty_u16(duty) # apply pwm value to pin
+
+    def step(self, direction): # Function to step the motor a single step in a given direction
+        self.step_index = (self.step_index + direction) % len(self.step_sequence)
+        self.set_step(self.step_sequence[self.step_index])
+        self.total_steps += 1
