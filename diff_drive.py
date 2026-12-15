@@ -14,6 +14,7 @@ class DiffDrive:
         self.pid = PID
         self.pidRunning = False
         self.pidDelay = pidDelay
+        self.pidOut = 0
 
     def driveInit(self):
         self.sequenceLength = len(self.motor1.step_sequence)
@@ -28,13 +29,13 @@ class DiffDrive:
                 self.pidOut = self.pid.findError()
                 sleep_us(self.pidDelay)
         except Exception as e:
+            self.pidRunning = False
             print("PID thread died", e)
 
     def driver(self, sequence, sequenceLength):
         if self.motor1_accumulator >= 1.0:
             self.motor1_accumulator -= 1.0
             self.phase1 = (self.phase1 + 1) % sequenceLength
-        
         if self.motor2_accumulator >= 1.0:
             self.motor2_accumulator -= 1.0
             self.phase2 = (self.phase2 + 1) % sequenceLength
@@ -45,10 +46,10 @@ class DiffDrive:
     def driverdriver(self):
         self.motor1_accumulator += 1
         self.motor2_accumulator += 1
-    
         self.driver(self.motor1.step_sequence, self.sequenceLength)
 
-        if self.pidOut > 0:
-            self.motor2_accumulator -= self.pidOut
+        out = max(-1, min(1,self.pidOut)) # Limit PID output to [-1, 1]
+        if out > 0:
+            self.motor2_accumulator -= out
         else:
-            self.motor1_accumulator -= abs(self.pidOut) # could also be written as self.motor1_accumulator += self.pidOut, but this is more readable
+            self.motor1_accumulator -= abs(out) # could also be written as self.motor1_accumulator += self.pidOut
