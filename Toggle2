@@ -1,0 +1,54 @@
+
+from machine import Pin, PWM
+import time
+
+# --- INDSTILLINGER ---
+MAGNET_PIN = 16
+FULD_KRAFT = 65535
+HOLDE_KRAFT = 40000
+GRIBE_TID_MS = 500
+FREKVENS = 1000
+# ---------------------
+
+magnet = None
+magnet_taendt = False
+
+
+def toggle_magnet():
+    global magnet_taendt, magnet
+
+    if not magnet_taendt:
+        # TÆND MAGNET
+        magnet = PWM(Pin(MAGNET_PIN))
+        magnet.freq(FREKVENS)
+
+        magnet.duty_u16(FULD_KRAFT)
+        time.sleep_ms(GRIBE_TID_MS)
+
+        magnet.duty_u16(HOLDE_KRAFT)
+        magnet_taendt = True
+
+        print("Magnet tændt - pakke grebet")
+
+    else:
+        # SLUK MAGNET
+        magnet.deinit()
+        magnet = None
+
+        Pin(MAGNET_PIN, Pin.OUT).value(0)
+        magnet_taendt = False
+
+        print("Magnet slukket - pakke afleveret")
+
+
+def nulstil_magnet():
+    global magnet_taendt, magnet
+
+    if magnet is not None:
+        magnet.deinit()
+        magnet = None
+
+    Pin(MAGNET_PIN, Pin.OUT).value(0)
+    magnet_taendt = False
+
+    print("Magnet nulstillet")
