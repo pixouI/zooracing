@@ -1,11 +1,9 @@
 from multiplexer import Multiplexer
-from time import sleep_us as delay
 
 class PID:
-    def __init__(self, Kp, Kd, sensor1):
+    def __init__(self, Kp, Kd):
         self.Kp = Kp # constant for proportional control
         self.Kd = Kd # constant for derivative control
-        self.sensorPin = sensor1  # Store the sensor pin
         self.m = Multiplexer() # Create a Multiplexer object
         self.previousError = 0  # Initialize previous error to 0
 
