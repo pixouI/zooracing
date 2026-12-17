@@ -5,7 +5,6 @@ from stepper_motor import StepperMotor
 from diff_drive import DiffDrive
 from p_controller import PID
 from time import sleep_us
-from machine import ADC
 
 """tuner"""
 pwm = 0.70 # Set duty cycle of pins
