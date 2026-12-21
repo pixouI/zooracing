@@ -1,0 +1,224 @@
+import networkx as nx
+import matplotlib.pyplot as plt
+import math
+import numpy as np
+
+G=nx.Graph()
+G.graph['name'] = 'super graph'
+
+adj_list = {
+    "start": {"a": 16.5},
+    "a": {"b": 16, "ai": 23.5},
+    "b": {"a":16,"c":16.5,"d":16},
+    "c": {"b":16.5},
+    "d": {"b":16, "e":18.5, "f":36},
+    "e": {"d":18.5},
+    "f": {"d":36, "g": 15, "h": 11},
+    "g": {"f":15},
+    "h": {"f":11, "i": 20, "aa": 32.41},
+    "i": {"h":20, "j": 15, "m": 55},
+    "j": {"i":15},
+    "m": {"i":55, "n": 7,"o": 37,"v": 36},
+    "n": {"m":7},
+    "o": {"m":37, "p": 19.5},
+    "p": {"o":19.5, "q": 15, "s": 61.5},
+    "q": {"p":15},
+    "s": {"p":61.5,"t": 15,"u": 21},
+    "t": {"s":15},
+    "u": {"s":21, "v": 32.96, "y": 9.01},
+    "v": {"m":36, "u":32.96, "w": 22.92},
+    "w": {"v":22.92, "x": 15.47,"aa":55},
+    "x": {"w":15.47, "y": 7.47, "ab": 32},
+    "y": {"x":7.47, "z": 15.5,"u":9.01},
+    "z": {"y":15.5},
+    "ab": {"x":32, "ac":23.5, "ad": 30.5},
+    "ac": {"ab":23.5},
+    "ad": {"ab":30.5, "ae": 13.5, "af": 30},
+    "ae": {"ad":13.5},
+    "af": {"ad":30, "ag": 23, "ah": 37, "ai": 31.5},
+    "ag": {"af":23},
+    "ah": {"af":37},
+    "ai": {"af":31.5, "aa": 23.5, "a":16.5},
+    "aa": {"h":32.41, "w":55, "ai":23.5},
+           }
+
+pos_node= {
+    "start": (80.25, 60.0),
+    "a": (80.26, 76.5),
+    "b": (96.26, 76.5),
+    "c": (96.3, 93.0),
+    "d": (112.26, 76.5),
+    "e": (130.76, 76.5),
+    "f": (112.25, 112.5),
+    "g": (127.25, 112.5),
+    "h": (112.28, 123.53),
+    "i": (112.34, 143.5),
+    "j": (127.34, 143.5),
+    "m": (129.84, 193.41),
+    "n": (136.84, 193.41),
+    "o": (130.0, 230.41),
+    "p": (110.5, 230.41),
+    "q": (110.48, 215.34),
+    "s": (55.98, 217.88),
+    "t": (40.98, 217.88),
+    "u": (69.25, 201.67),
+    "v": (93.84, 193.41),
+    "w": (79.82, 178.5),
+    "x": (67.37, 186.28),
+    "y": (65.91, 193.5),
+    "z": (24.41, 193.53),
+    "aa": (79.87, 123.5),
+    "ab": (48.56, 160.39),
+    "ac": (25.06, 160.44),
+    "ad": (48.6, 129.89),
+    "ae": (62.1, 129.89),
+    "af": (48.62, 99.89),
+    "ag": (25.62, 99.94),
+    "ah": (48.36, 62.89),
+    "ai": (80.12, 100.0)
+}
+
+G.add_edge('start', 'a', weight=16.5)
+G.add_edge('a', 'b', weight=16)
+G.add_edge('a', 'ai', weight=23.5)
+G.add_edge('b', 'c', weight=16.5)
+G.add_edge('b', 'd', weight=16)
+G.add_edge('d', 'e', weight=18.5)
+G.add_edge('d', 'f', weight=36) 
+G.add_edge('f', 'g', weight=15)
+G.add_edge('f', 'h', weight=11)
+G.add_edge('h', 'i', weight=20)
+G.add_edge('h', 'aa', weight=32.41)
+G.add_edge('i', 'j', weight=15)
+G.add_edge('i', 'm', weight=55)
+G.add_edge('i', 'm', weight=55)
+G.add_edge('m', 'n', weight=7)
+G.add_edge('m', 'o', weight=37)
+G.add_edge('m', 'v', weight=36)
+G.add_edge('o', 'p', weight=19.5)
+G.add_edge('p', 'q', weight=15)
+G.add_edge('p', 's', weight=61.5)
+G.add_edge('s', 't', weight=15)
+G.add_edge('s', 'u', weight=21)
+G.add_edge('u', 'v', weight=32.96)
+G.add_edge('u', 'y', weight=9.01)
+G.add_edge('v', 'w', weight=22.92)
+G.add_edge('w', 'x', weight=15.47)
+G.add_edge('w', 'aa', weight=55)
+G.add_edge('x', 'y', weight=7.47)
+G.add_edge('x', 'ab', weight=32)
+G.add_edge('ab', 'ac', weight=23.5)
+G.add_edge('ab', 'ad', weight=30.5)
+G.add_edge('ad', 'ae', weight=13.5)
+G.add_edge('ad', 'af', weight=30)
+
+
+
+for node, neighbors in adj_list.items():
+    G.add_node(node)
+    for neighbor, dist in neighbors.items():
+        G.add_edge(node, neighbor, weight=dist)
+
+label_pos=0,5
+nodesize=100
+font_size=5
+connectionstyle='arc1, rad=0.1'
+
+
+nx.draw(G, pos=pos_node, with_labels=True)
+nx.draw_networkx_edge_labels(G, pos=pos_node, edge_labels=nx.get_edge_attributes(G, 'weight'), label_pos=0.5)
+
+plt.show()
+
+def dijkstra(adj_list,start,goal): 
+    infinity = float("inf")
+    shortest_distance = {node: infinity for node in adj_list}
+    predessors = {}
+    unseenNodes = set(adj_list)
+    path=[]
+    for node in unseenNodes:
+        shortest_distance[start]=0
+
+    while unseenNodes:
+        minNode = None
+
+        for node in unseenNodes:
+            shortest_distance[start]=0
+            if minNode is None:
+                minNode = node
+            elif shortest_distance[node] < shortest_distance[minNode]:
+                minNode = node
+
+        for childNode, weight in adj_list[minNode].items():
+            if weight + shortest_distance[minNode]< shortest_distance[childNode]:
+                shortest_distance[childNode]= weight + shortest_distance[minNode]
+                predessors[childNode] = minNode
+        unseenNodes.remove(minNode)
+
+
+    currentNode = goal
+    while currentNode != start:
+        try:
+            path.insert(0,currentNode)
+            currentNode = predessors[currentNode]
+        except KeyError:
+            print('No path reacable')
+            break
+    path.insert(0,start)
+    if shortest_distance[goal] !=infinity:
+        print('Shortest distance is '+ str(shortest_distance[goal]))
+        print('The path is'+ str(path))
+        return path
+
+p = dijkstra(adj_list,'w','s')
+
+
+def vinkelmodel(p):
+
+    commands=[]
+
+    for i in range(1,len(p)-1):
+        previous=p[i-1]
+        goal=p[i]
+        childnode=p[i+1]
+
+        goal_pos=np.array(pos_node[goal])
+        child_pos=np.array(pos_node[childnode])
+        pre_pos=np.array(pos_node[previous])
+
+        pregoal_pos = goal_pos - pre_pos
+        childgoal_pos = child_pos - goal_pos 
+
+        vinkeltilgoal = math.degrees(math.acos(np.dot(pregoal_pos,childgoal_pos)/(np.linalg.norm(pregoal_pos)*np.linalg.norm(childgoal_pos))))
+        
+        cross = pregoal_pos[0]*childgoal_pos[1] - pregoal_pos[1]*childgoal_pos[0]
+
+
+        if 80 <= vinkeltilgoal <= 120: 
+            if cross<0:
+                commands.append("Right")
+
+            elif cross>0:
+                commands.append("Left")
+
+        elif 30 <= vinkeltilgoal <= 80: 
+            if cross<0:
+                commands.append("Halfright")
+
+            elif cross>0:
+                commands.append("Halfleft")
+            
+           
+
+
+        elif 150<= vinkeltilgoal <=180:
+            commands.append("Back")
+
+
+        elif 30>= vinkeltilgoal >=-30:
+            commands.append("Straight")
+
+    return commands
+
+commands = vinkelmodel(p)
+print(commands)
