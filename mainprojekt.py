@@ -67,10 +67,10 @@ def rotate(steps, direction):
 
 
 MAGNET_PIN = 14
-FULD_KRAFT = 65535
-HOLDE_KRAFT = 65535
-GRIBE_TID_MS = 1000
-FREKVENS = 1000
+FULD_KRAFT = 65535 # 100% (6V) til at gribe pakken
+HOLDE_KRAFT = 48000 # Ca. 73%
+GRIBE_TID_MS = 1000 # Hvor mange ms den giver fuld kraft (500 ms = 0,5 sek.)
+FREKVENS = 1000 # Nød-sluk efter 25 sek., hvis robotten sidder fast
 # ---------------------
 
 magnet = None
